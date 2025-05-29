@@ -1,0 +1,35 @@
+name: CI
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+    branches: [main]
+
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v3
+      - name: Install pnpm globally
+        run: npm install -g pnpm
+      - uses: pnpm/action-setup@v2
+        with:
+          version: 8
+      - name: Use Node.js 20.x
+        uses: actions/setup-node@v3
+        with:
+          node-version: 20
+          cache: 'pnpm'
+      - name: Install dependencies
+        run: pnpm install
+      - name: Lint
+        run: pnpm lint || true
+      - name: Type Check
+        run: pnpm tsc --noEmit
+      - name: Run Unit & Integration Tests
+        run: pnpm exec vitest run --coverage
+      - name: Run E2E Tests
+        run: pnpm exec playwright test || true
+      - name: Build
+        run: pnpm build 

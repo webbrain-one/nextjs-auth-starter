@@ -1,0 +1,44 @@
+<?xml version="1.0" encoding="UTF-8" standalone="no"?>
+<!--
+  SVG flow diagram for Quasar Authentication Architecture. 
+  You can edit this file in draw.io or use it for documentation previews.
+-->
+<svg width="900" height="600" xmlns="http://www.w3.org/2000/svg">
+  <rect width="900" height="600" fill="#fff"/>
+  <g font-family="Arial, sans-serif" font-size="16">
+    <!-- Actors -->
+    <rect x="60" y="60" width="140" height="40" fill="#d1eaff" stroke="#0074d9" rx="8"/>
+    <text x="130" y="85" text-anchor="middle">User/Client</text>
+    <rect x="260" y="60" width="180" height="40" fill="#ffe6cc" stroke="#ff851b" rx="8"/>
+    <text x="350" y="85" text-anchor="middle">auth.quasar.nexus</text>
+    <rect x="500" y="60" width="180" height="40" fill="#e3ffd1" stroke="#2ecc40" rx="8"/>
+    <text x="590" y="85" text-anchor="middle">api.quasar.nexus</text>
+    <rect x="740" y="60" width="140" height="40" fill="#f0d1ff" stroke="#b10dc9" rx="8"/>
+    <text x="810" y="85" text-anchor="middle">db.quasar.nexus</text>
+    <!-- Arrows and flow -->
+    <g stroke="#111" stroke-width="2" marker-end="url(#arrow)">
+      <line x1="200" y1="80" x2="260" y2="80"/>
+      <line x1="440" y1="80" x2="500" y2="80"/>
+      <line x1="680" y1="80" x2="740" y2="80"/>
+      <!-- Return arrows -->
+      <line x1="260" y1="100" x2="200" y2="100" stroke-dasharray="6,4"/>
+      <line x1="500" y1="100" x2="440" y2="100" stroke-dasharray="6,4"/>
+      <line x1="740" y1="100" x2="680" y2="100" stroke-dasharray="6,4"/>
+    </g>
+    <!-- Arrowhead marker -->
+    <defs>
+      <marker id="arrow" markerWidth="10" markerHeight="10" refX="10" refY="5" orient="auto" markerUnits="strokeWidth">
+        <path d="M0,0 L10,5 L0,10 z" fill="#111"/>
+      </marker>
+    </defs>
+    <!-- Step labels -->
+    <text x="230" y="70" font-size="13" text-anchor="middle">1. Login/Register</text>
+    <text x="370" y="70" font-size="13" text-anchor="middle">2. JWT Issued</text>
+    <text x="520" y="70" font-size="13" text-anchor="middle">3. JWT Validation</text>
+    <text x="660" y="70" font-size="13" text-anchor="middle">4. User Data Fetch</text>
+    <text x="230" y="115" font-size="13" text-anchor="middle">User Session</text>
+    <text x="370" y="115" font-size="13" text-anchor="middle">JWT</text>
+    <text x="520" y="115" font-size="13" text-anchor="middle">Internal Key</text>
+    <text x="660" y="115" font-size="13" text-anchor="middle">User Data</text>
+  </g>
+</svg>
